@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content Security Policy & Anti-XSS Protection -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  
+  <title>CodeMarket — Marlesso & Iacub Digital Craft</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Аппаратно-оптимизированный фон без лагов -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-lighting"></div>
+  <div class="ambient-grid"></div>
+
+  <!-- Верхняя навигационная панель -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">
+        <div class="logo-symbol">CM</div>
+        <div class="logo-meta">
+          <span class="logo-name"><span class="brand-codemarket">CodeMarket</span> <span class="brand-sep">•</span> MARLESSO &amp; IACUB</span>
+          <span class="logo-status"><span class="status-dot"></span> <span data-i18n="status_available">Available for projects</span></span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-link active" data-i18n="nav_home">Главная</a>
+        <a href="#services" class="nav-link" data-i18n="nav_services">Услуги</a>
+        <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Кейсы</a>
+        <a href="#features" class="nav-link" data-i18n="nav_features">Преимущества</a>
+        <a href="#process" class="nav-link" data-i18n="nav_process">Процесс</a>
+        <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <!-- Правая панель: Языки + Кнопка Купить -->
+      <div class="nav-actions">
+        <!-- Языковой селектор -->
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="lang-btn" id="lang-current-btn" aria-label="Language selection">
+            <span class="lang-flag" id="lang-flag">🇷🇺</span>
+            <span class="lang-code" id="lang-code">RU</span>
+            <svg class="lang-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-menu" id="lang-menu">
+            <button class="lang-option active" data-lang="ru">
+              <span>🇷🇺</span>
+              <span>Русский (RU)</span>
+            </button>
+            <button class="lang-option" data-lang="ro">
+              <span>🇷🇴</span>
+              <span>Română (RO)</span>
+            </button>
+            <button class="lang-option" data-lang="en">
+              <span>🇬🇧</span>
+              <span>English (EN)</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#services" class="btn-nav-buy">
+          <span data-i18n="nav_buy_btn">Купить</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-lang-row">
+      <span class="mobile-lang-title" data-i18n="select_language">Язык интерфейса:</span>
+      <div class="mobile-lang-buttons">
+        <button class="m-lang-btn active" data-lang="ru">🇷🇺 RU</button>
+        <button class="m-lang-btn" data-lang="ro">🇷🇴 RO</button>
+        <button class="m-lang-btn" data-lang="en">🇬🇧 EN</button>
+      </div>
+    </div>
+    <a href="#hero" class="mobile-link" data-i18n="nav_home">Главная</a>
+    <a href="#services" class="mobile-link" data-i18n="nav_services">Услуги &amp; Тарифы</a>
+    <a href="#portfolio" class="mobile-link" data-i18n="nav_portfolio">Кейсы</a>
+    <a href="#features" class="mobile-link" data-i18n="nav_features">Преимущества</a>
+    <a href="#process" class="mobile-link" data-i18n="nav_process">Процесс</a>
+    <a href="#faq" class="mobile-link" data-i18n="nav_faq">FAQ</a>
+    <a href="#services" class="btn-mobile-buy" data-i18n="mobile_buy_action">Выбрать услугу и купить</a>
+  </div>
+
+  <main>
+    <!-- Главный баннер (Hero) -->
+    <section class="hero-section" id="hero">
+      <div class="hero-founders-badge reveal">
+        <span class="badge-pulse-dot"></span>
+        <span class="badge-text" data-i18n="hero_badge_lead">Инженерная студия разработчиков:</span>
+        <span class="badge-authors">@marlesso &amp; @Cristiiacub</span>
+      </div>
+
+      <h1 class="hero-title reveal">
+        <span data-i18n="hero_title_prefix">Разработка</span> 
+        <span class="gradient-title-accent" data-i18n="hero_title_highlight">сайтов, ПО и рекламных систем</span> 
+        <span data-i18n="hero_title_suffix">для реальных результатов</span>
+      </h1>
+
+      <p class="hero-description reveal" data-i18n="hero_desc">
+        Прямая работа с основателями без менеджеров-посредников. Фиксированные прозрачные цены, высокая производительность и мгновенный контакт в Telegram.
+      </p>
+
+      <div class="hero-buttons reveal">
+        <a href="#services" class="btn-primary">
+          <span data-i18n="hero_btn_explore">Смотреть услуги и тарифы</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="btn-secondary" id="hero-tg-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+          </svg>
+          <span data-i18n="hero_btn_tg">Написать в Telegram</span>
+        </button>
+      </div>
+
+      <!-- Статистика -->
+      <div class="hero-stats reveal">
+        <div class="stat-card">
+          <span class="stat-num">100%</span>
+          <span class="stat-label" data-i18n="stat_1_label">Фиксированный бюджет</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-num">&lt; 5 мин</span>
+          <span class="stat-label" data-i18n="stat_2_label">Отклик в Telegram</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-num">SLA</span>
+          <span class="stat-label" data-i18n="stat_3_label">Гарантия соблюдения сроков</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция Услуг ("Услуги" и "Купить") -->
+    <section class="services-section" id="services">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="sec_services_tag">Тарифная сетка</span>
+        <h2 class="section-title" data-i18n="sec_services_title">Прозрачные тарифы без скрытых доплат</h2>
+        <p class="section-subtitle" data-i18n="sec_services_sub">Выберите нужную позицию и нажмите «Купить» для мгновенного согласования заказа в Telegram</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Карточка 1: Реклама (1 €) -->
+        <div class="service-card reveal" data-service-key="ads">
+          <div class="card-badge" data-i18n="card_ads_badge">Marketing &amp; Ads</div>
+          
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="5"/>
+            </svg>
+          </div>
+
+          <h3 class="card-title" data-i18n="card_ads_title">Реклама</h3>
+          <p class="card-desc" data-i18n="card_ads_desc">Точная настройка таргетированной рекламы, креативы и конверсионное привлечение аудитории.</p>
+
+          <div class="card-price-box">
+            <span class="price-currency">€</span>
+            <span class="price-value">1</span>
+            <span class="price-period" data-i18n="price_per_launch">/ кампания</span>
+          </div>
+
+          <ul class="card-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_ads_f1">Подбор целевых сегментов аудитории</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_ads_f2">Создание продающих креативов</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_ads_f3">Запуск в целевых каналах</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_ads_f4">Анализ охватов и конверсий</span>
+            </li>
+          </ul>
+
+          <button class="btn-card-buy" onclick="handleServiceBuy('ads', '1 €')">
+            <span data-i18n="btn_buy_ads">Купить за 1 €</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Карточка 2: Программа (2 €) -->
+        <div class="service-card reveal" data-service-key="software">
+          <div class="card-badge" data-i18n="card_software_badge">Engineering</div>
+          
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+
+          <h3 class="card-title" data-i18n="card_software_title">Программа</h3>
+          <p class="card-desc" data-i18n="card_software_desc">Разработка Telegram-ботов, утилит для ОС, автоматизации бизнес-процессов и парсеров данных.</p>
+
+          <div class="card-price-box">
+            <span class="price-currency">€</span>
+            <span class="price-value">2</span>
+            <span class="price-period" data-i18n="price_per_project">/ утилита</span>
+          </div>
+
+          <ul class="card-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_software_f1">Telegram-бот или модуль автоматизации</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_software_f2">Чистый, документированный код</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_software_f3">Простое развертывание и конфиг</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_software_f4">Техническое сопровождение</span>
+            </li>
+          </ul>
+
+          <button class="btn-card-buy" onclick="handleServiceBuy('software', '2 €')">
+            <span data-i18n="btn_buy_software">Купить за 2 €</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Карточка 3: Сайт (3 €) (Хит) -->
+        <div class="service-card featured reveal" data-service-key="website">
+          <div class="card-badge badge-featured" data-i18n="card_site_badge">Рекомендуемый выбор</div>
+          
+          <div class="card-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+
+          <h3 class="card-title" data-i18n="card_site_title">Сайт</h3>
+          <p class="card-desc" data-i18n="card_site_desc">Современный адаптивный веб-сайт с высокой скоростью загрузки, плавной физикой и интеграцией Telegram.</p>
+
+          <div class="card-price-box">
+            <span class="price-currency">€</span>
+            <span class="price-value">3</span>
+            <span class="price-period" data-i18n="price_per_site">/ проект</span>
+          </div>
+
+          <ul class="card-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_site_f1">Авторский UI/UX дизайн без шаблонов</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_site_f2">100% мобильная и планшетная адаптивность</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_site_f3">Мгновенный отклик и 0% задержек</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card_site_f4">Интеграция Telegram-контактов</span>
+            </li>
+          </ul>
+
+          <button class="btn-card-buy btn-featured" onclick="handleServiceBuy('website', '3 €')">
+            <span data-i18n="btn_buy_site">Купить за 3 €</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Секция Портфолио / Выполненные кейсы -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="sec_port_tag">Портфолио студии</span>
+        <h2 class="section-title" data-i18n="sec_port_title">Недавние выполненные кейсы</h2>
+        <p class="section-subtitle" data-i18n="sec_port_sub">Реальные решения, созданные нашей командой для клиентов в Telegram</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="project-card reveal">
+          <div class="project-tag">Campaign System</div>
+          <h4 data-i18n="case_1_title">Ad Traffic Growth Engine</h4>
+          <p data-i18n="case_1_desc">Комплексная рекламная кампания в Telegram с таргетированными креативами, снизившая стоимость лида на 38%.</p>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-tag">Automation Core</div>
+          <h4 data-i18n="case_2_title">Telegram Order Processing Bot</h4>
+          <p data-i18n="case_2_desc">Высоконагруженный бот для автоматического приема платежей, парсинга цен и выдачи цифровых товаров.</p>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-tag">Web Development</div>
+          <h4 data-i18n="case_3_title">FinTech SaaS Landing Page</h4>
+          <p data-i18n="case_3_desc">Сверхбыстрый посадочный сайт с рейтингом 99/100 Google Lighthouse, плавной интерактивностью и конверсией 12.4%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция Преимуществ -->
+    <section class="features-section" id="features">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="sec_feat_tag">Стандарты качества</span>
+        <h2 class="section-title" data-i18n="sec_feat_title">Почему клиенты доверяют нам</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h4 data-i18n="feat_1_title">Сжатые сроки сдачи</h4>
+          <p data-i18n="feat_1_desc">Приступаем к разработке сразу после подтверждения задачи без бюрократических задержек.</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4 data-i18n="feat_2_title">Фиксированная ставка</h4>
+          <p data-i18n="feat_2_desc">Четкий бюджет без скрытых доплат: реклама 1 €, софт 2 €, сайт 3 €.</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h4 data-i18n="feat_3_title">Прямой диалог</h4>
+          <p data-i18n="feat_3_desc">Личный контакт с разработчиками @marlesso и @Cristiiacub для решения любых вопросов.</p>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          </div>
+          <h4 data-i18n="feat_4_title">Контроль качества</h4>
+          <p data-i18n="feat_4_desc">Тестирование на совместимость и гарантия корректной работы каждого релиза.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция процесса работы -->
+    <section class="process-section" id="process">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="sec_proc_tag">Процедура работы</span>
+        <h2 class="section-title" data-i18n="sec_proc_title">4 понятных шага до результата</h2>
+      </div>
+
+      <div class="process-steps">
+        <div class="step-card reveal">
+          <div class="step-num">01</div>
+          <h4 data-i18n="step_1_title">Выбор услуги</h4>
+          <p data-i18n="step_1_desc">Определите формат: реклама, программа или создание полноценного сайта.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">02</div>
+          <h4 data-i18n="step_2_title">Клик «Купить»</h4>
+          <p data-i18n="step_2_desc">Откроется защищенное окно с прямыми контактами разработчиков в Telegram.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">03</div>
+          <h4 data-i18n="step_3_title">Диалог в Telegram</h4>
+          <p data-i18n="step_3_desc">Напишите @marlesso или @Cristiiacub для подтверждения и старта проекта.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">04</div>
+          <h4 data-i18n="step_4_title">Сдача проекта</h4>
+          <p data-i18n="step_4_desc">Получите готовый протестированный проект строго в оговоренные сроки.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="sec_faq_tag">Вопросы &amp; Ответы</span>
+        <h2 class="section-title" data-i18n="sec_faq_title">Часто задаваемые вопросы</h2>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span data-i18n="faq_q1">Как защищены платежи и как оформляется заказ?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a1">При нажатии «Купить» открывается панель с верифицированными контактами основателей студии (@marlesso и @Cristiiacub). Вы связываетесь напрямую в защищенном чате Telegram, утверждаете детали и производите оплату удобным способом.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span data-i18n="faq_q2">В какие сроки сдается сайт за 3 €?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a2">Базовый релиз готовится в течение 24–48 часов после утверждения контента и структуры.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span data-i18n="faq_q3">К кому обращаться для заказа?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a3">Оба контакта (@marlesso и @Cristiiacub) являются сооснователями студии. Вы можете написать любому из них — сообщение будет обработано моментально.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Статус защиты от DDoS -->
+    <div class="security-status-bar reveal">
+      <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span data-i18n="security_banner_text">Система защищена: активный Rate-Limiting, анти-флуд экранирование и валидация запросов.</span>
+    </div>
+  </main>
+
+  <!-- Футер сайта -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-logo">
+          <div class="logo-symbol">CM</div>
+          <div class="logo-meta">
+            <span class="logo-name"><span class="brand-codemarket">CodeMarket</span> <span class="brand-sep">•</span> MARLESSO &amp; IACUB</span>
+            <span class="logo-status"><span class="status-dot"></span> Studio Verified</span>
+          </div>
+        </a>
+        <p data-i18n="footer_desc">Профессиональная студия разработки и цифрового маркетинга: реклама 1 €, ПО 2 €, сайты 3 €.</p>
+      </div>
+
+      <div class="footer-contacts">
+        <h4 data-i18n="footer_contacts_title">Официальные контакты разработчиков</h4>
+        <div class="contact-links">
+          <a href="https://t.me/marlesso" target="_blank" class="tg-pill">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+            </svg>
+            <span>@marlesso</span>
+          </a>
+          <a href="https://t.me/Cristiiacub" target="_blank" class="tg-pill">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+            </svg>
+            <span>@Cristiiacub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Marlesso &amp; Iacub Studio. <span data-i18n="footer_rights">Все права защищены.</span></p>
+      <p style="color:var(--text-muted); font-size: 0.78rem;">Protected by IP Rate Limiter &amp; CSP Shield</p>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО "КУПИТЬ УСЛУГУ" С ЗАЩИТОЙ ОТ СПАМА И ХОНЕЙПОТОМ -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal-box">
+      <!-- Honeypot для автоматических спам-ботов -->
+      <input type="text" id="sec-honeypot" style="display:none!important;" tabindex="-1" autocomplete="off">
+
+      <button class="modal-close-btn" id="modal-close" aria-label="Закрыть">✕</button>
+
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="modal_title">Оформление заказа</h3>
+        <p class="modal-subtitle" data-i18n="modal_subtitle">Свяжитесь напрямую с основателями для согласования задачи</p>
+      </div>
+
+      <!-- Выбранная услуга -->
+      <div class="selected-service-card">
+        <div class="service-info">
+          <span class="info-label" data-i18n="modal_selected_label">Выбранная услуга:</span>
+          <span class="info-name" id="modal-service-name">Сайт</span>
+        </div>
+        <div class="service-price-tag" id="modal-service-price">3 €</div>
+      </div>
+
+      <!-- Контакты Telegram -->
+      <div class="tg-contacts-section">
+        <p class="contacts-heading" data-i18n="modal_contacts_heading">Выберите разработчика для начала диалога в Telegram:</p>
+
+        <!-- Контакт 1: @marlesso -->
+        <div class="tg-contact-card">
+          <div class="tg-user-avatar">M</div>
+          <div class="tg-user-details">
+            <span class="tg-user-name">Marlesso</span>
+            <span class="tg-user-handle">@marlesso</span>
+          </div>
+          <div class="tg-card-buttons">
+            <button class="btn-copy" onclick="copyToClipboard('@marlesso', this)" title="Скопировать ник">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label" data-i18n="btn_copy">Копия</span>
+            </button>
+            <a href="https://t.me/marlesso" target="_blank" class="btn-chat-tg">
+              <span data-i18n="btn_open_chat">Написать</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Контакт 2: @Cristiiacub -->
+        <div class="tg-contact-card">
+          <div class="tg-user-avatar">C</div>
+          <div class="tg-user-details">
+            <span class="tg-user-name">Cristi Iacub</span>
+            <span class="tg-user-handle">@Cristiiacub</span>
+          </div>
+          <div class="tg-card-buttons">
+            <button class="btn-copy" onclick="copyToClipboard('@Cristiiacub', this)" title="Скопировать ник">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label" data-i18n="btn_copy">Копия</span>
+            </button>
+            <a href="https://t.me/Cristiiacub" target="_blank" class="btn-chat-tg">
+              <span data-i18n="btn_open_chat">Написать</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Шаблон сообщения -->
+      <div class="template-box">
+        <div class="template-header">
+          <span data-i18n="template_ready_title">Готовое сообщение:</span>
+          <button class="btn-template-copy" id="copy-template-btn" data-i18n="btn_copy_template">Скопировать текст</button>
+        </div>
+        <p class="template-text" id="template-message-text">
+          Здравствуйте! Хочу заказать услугу «Сайт» за 3 €. Подскажите реквизиты для оплаты.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div class="toast-notification" id="toast">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text">Скопировано в буфер!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
